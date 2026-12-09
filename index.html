@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="theme-color" content="#F5F7FC" id="tc">
+<meta name="theme-color" content="#EDEFE8" id="tc">
 <meta name="description" content="Sınav odaklı, çevrimdışı ve hesapsız üniversite not defteri.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -301,7 +301,7 @@ nav button{transition:color .18s ease,background .18s ease}nav button:active{bac
 .rich-editor blockquote{margin:.65em 0;padding:10px 14px;border-left:3px solid var(--pr);background:var(--s2);border-radius:0 12px 12px 0;color:var(--mu)}
 .rich-editor ul,.rich-editor ol{padding-left:1.55em;margin:.35em 0 .75em}.rich-editor li{padding-left:.18em;margin:.22em 0}.rich-editor mark{background:#f6e7a6;color:#40350f;border-radius:3px;padding:0 2px}.rich-editor code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--s2);padding:2px 5px;border-radius:5px;font-size:.9em}.rich-editor pre{background:var(--s2);padding:12px;border-radius:12px;overflow:auto;white-space:pre-wrap}.rich-editor a{color:var(--pr);text-decoration:underline;text-underline-offset:3px}.rich-editor hr{border:0;border-top:1px solid var(--bd);margin:1em 0}
 .rich-editor .rt-task{display:flex;align-items:flex-start;gap:9px;margin:5px 0;min-height:28px}.rich-editor .rt-task input{width:18px;min-width:18px;height:18px;min-height:18px;margin:4px 0 0;accent-color:var(--pr)}.rich-editor .rt-task input:checked+span{text-decoration:line-through;color:var(--mu)}
-.rich-editor .rt-media{display:block;position:relative;margin:12px 0 18px;padding:8px;border:1px solid var(--bd);border-radius:14px;background:var(--s);max-width:100%;}.rich-editor .rt-media img{display:block;width:auto;max-width:100%;max-height:520px;height:auto;object-fit:contain;border-radius:9px;margin:auto}.rich-editor .rt-media audio{display:block;width:100%;margin:4px 0}.rich-editor .rt-media .media-caption{font-size:.75rem;color:var(--mu);margin-top:6px}.rich-editor table{border-collapse:collapse;width:100%;min-width:360px;margin:10px 0}.rich-editor td,.rich-editor th{border:1px solid var(--bd);padding:9px 10px;text-align:left;vertical-align:top;min-width:90px}.rich-editor th{background:var(--s2);font-weight:700}.rich-editor [data-indent="1"]{margin-left:1.25em}.rich-editor [data-indent="2"]{margin-left:2.5em}.note-inline-media{display:block;margin:10px 0;padding:7px;border:1px solid var(--bd);border-radius:12px;background:var(--s)}.note-inline-media img{display:block;max-width:100%;max-height:420px;object-fit:contain;margin:auto;border-radius:8px}.note-inline-media audio{width:100%}
+.rich-editor .rt-media{display:block;position:relative;margin:12px 0 18px;padding:8px;border:1px solid var(--bd);border-radius:14px;background:var(--s);max-width:100%;}.rich-editor .rt-media-remove{display:flex;align-items:center;justify-content:center;margin:7px 0 0 auto;min-height:32px;padding:0 10px;border:1px solid var(--bd);border-radius:9px;background:var(--s2);color:var(--er);font-size:.78rem;font-weight:650;cursor:pointer}.rich-editor .rt-media img{display:block;width:auto;max-width:100%;max-height:520px;height:auto;object-fit:contain;border-radius:9px;margin:auto}.rich-editor .rt-media audio{display:block;width:100%;margin:4px 0}.rich-editor .rt-media .media-caption{font-size:.75rem;color:var(--mu);margin-top:6px}.rich-editor table{border-collapse:collapse;width:100%;min-width:360px;margin:10px 0}.rich-editor td,.rich-editor th{border:1px solid var(--bd);padding:9px 10px;text-align:left;vertical-align:top;min-width:90px}.rich-editor th{background:var(--s2);font-weight:700}.rich-editor [data-indent="1"]{margin-left:1.25em}.rich-editor [data-indent="2"]{margin-left:2.5em}.note-inline-media{display:block;margin:10px 0;padding:7px;border:1px solid var(--bd);border-radius:12px;background:var(--s)}.note-inline-media img{display:block;max-width:100%;max-height:420px;object-fit:contain;margin:auto;border-radius:8px}.note-inline-media audio{width:100%}
 .format-tools{overscroll-behavior-x:contain}.tool-btn:focus-visible,.format-tools select:focus-visible{outline:2px solid var(--pr);outline-offset:2px}.tool-btn.active{background:var(--s2);color:var(--pr)}
 @media(max-width:390px){.rich-editor{font-size:16px;line-height:1.78;padding-inline:0}.rich-editor table{min-width:320px}}
 @media(prefers-reduced-motion:reduce){.rich-editor *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
@@ -412,9 +412,10 @@ nav button{min-height:56px;font-size:.65rem;gap:2px}nav svg{width:21px;height:21
 <div class="panel"><h3>Yedek</h3><p class="sub" id="bs"></p>
 <div class="row" style="margin-top:12px"><button class="btn pri" id="exp" style="flex:1">Yedeği indir</button><label class="btn row" style="margin:0;flex:1;justify-content:center">Yedeği yükle<input type="file" id="imp" accept=".json,application/json" class="hidden"></label></div>
 <button class="btn dan wide hidden" id="rb" style="margin-top:10px">Son içe aktarmadan önceki hâle dön</button><button class="btn wide" id="safeRestore" style="margin-top:8px">Önceki güvenli kaydı geri yükle</button>
-<p class="sub" style="margin-top:10px">Yedek notları, dersleri, görselleri, sesleri ve çalışma serisini içerir. Yüklerken birleştir veya değiştir seçebilirsin.</p></div>
+<p class="sub" style="margin-top:10px">Yedek; notları, dersleri, görselleri, sesleri ve çalışma geçmişini içerir. İndirilen yeni yedekler AES-GCM ile şifrelenir. Geri yüklemek için parolan gerekir. Eski şifresiz JSON yedekleri de içe aktarılabilir.</p></div>
 <div class="panel"><h3>Yeni dönem</h3><p class="sub">Vize bitti, final başlıyor mu? Tüm notları tek tıkla "Tekrar Gerekli" durumuna çek. Geri alınabilir.</p><button class="btn wide" id="rst">Tüm notları Tekrar Gerekli yap</button></div>
-<div class="panel"><h3>Hakkında</h3><p class="sub">Hesapsız, reklamsız, çevrimdışı. Tüm veriler yalnızca bu cihazda durur.</p><p class="sub">Geliştirici: Enes Kayhan (mekstudios)<br><a href="privacy.html" style="color:var(--pr)">Gizlilik politikası</a></p></div>
+<div class="panel"><h3>Veri yönetimi</h3><p class="sub">Uygulama notlarını, dersleri ve ekleri bu cihazda saklar. İstersen tüm yerel verileri kalıcı olarak silebilirsin.</p><button class="btn dan wide" id="deleteAllData" type="button">Bu cihazdaki tüm ÜniNot verilerini sil</button></div>
+<div class="panel"><h3>Hakkında</h3><p class="sub">Hesap gerektirmez. Mevcut sürümde uygulama içi reklam veya analitik SDK bulunmaz. Çevrimdışı kullanılabilir.</p><p class="sub">Geliştirici: Enes Kayhan (mekstudios)<br><a href="privacy.html" style="color:var(--pr)">Gizlilik politikası</a></p><button class="btn wide hidden" id="adPrivacyOptions" type="button">Reklam gizlilik tercihleri</button></div>
 </section>
 </main>
 
@@ -505,7 +506,7 @@ async function init(){
   }
   navigator.storage?.persist?.();
   const used=new Set(S.notes.flatMap(n=>[...(n.imgs||[]),n.aud].filter(Boolean)));
-  if(had){try{const snaps=await metaGet("safeSnapshots")||[];for(const snap of snaps){const old=JSON.parse(snap.data);for(const n of old.notes||[])for(const id of [...(n.imgs||[]),n.aud].filter(Boolean))used.add(id)}}catch{}mKeys().then(ks=>ks.forEach(k=>{if(!used.has(k))mDel(k)})).catch(()=>{})}
+  if(had){try{const snaps=await metaGet("safeSnapshots")||[];for(const snap of snaps){const old=JSON.parse(snap.data);for(const n of old.notes||[])for(const id of [...(n.imgs||[]),n.aud].filter(Boolean))used.add(id)}const extra=await metaGet("preImportSnapshot");if(extra?.data){const old=JSON.parse(extra.data);for(const n of old.notes||[])for(const id of [...(n.imgs||[]),n.aud].filter(Boolean))used.add(id)}const restore=await metaGet("restoreBefore");if(restore?.data){const old=JSON.parse(restore.data);for(const n of old.notes||[])for(const id of [...(n.imgs||[]),n.aud].filter(Boolean))used.add(id)}const legacy=localStorage.getItem("uninot_pre_import");if(legacy){const old=JSON.parse(legacy).data;for(const n of old.notes||[])for(const id of [...(n.imgs||[]),n.aud].filter(Boolean))used.add(id)}}catch{}mKeys().then(ks=>ks.forEach(k=>{if(!used.has(k))mDel(k)})).catch(()=>{})}
   render();
 }
 
@@ -625,9 +626,10 @@ L.addEventListener("touchend",()=>{if(!el)return;const c=el;el=null;c.classList.
 L.addEventListener("touchcancel",()=>{if(el){el.classList.remove("sw");el.style.transform=el.style.opacity=el.style.boxShadow="";el=null}},{passive:true})})();
 
 /* ---- Sekmeler / tema ---- */
-function tab(t){["notes","study","courses","progress","more"].forEach(x=>$("t-"+x).classList.toggle("hidden",x!==t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));$("fab").classList.toggle("hidden",t!=="notes");if(t==="courses"){courses();eventsUI()}if(t==="progress")progressUI();if(t==="more")bstat();if(t==="study")$("qc").innerHTML=`<option value="Tümü">Tüm dersler</option><option value="__crit">⚡ Sadece kritik notlar (sınav sabahı)</option>`+S.courses.map(c=>`<option>${esc(c.name)}</option>`).join("");scrollTo(0,0)}
+function syncNativeBanner(){if(window.UniNotAndroid&&typeof window.UniNotAndroid.setBannerVisible==="function"){const visible=!$("t-notes").classList.contains("hidden")&&$("ed").classList.contains("hidden")&&$("qz").classList.contains("hidden")&&$("lb").classList.contains("hidden");window.UniNotAndroid.setBannerVisible(visible)}}
+function tab(t){["notes","study","courses","progress","more"].forEach(x=>$("t-"+x).classList.toggle("hidden",x!==t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));$("fab").classList.toggle("hidden",t!=="notes");if(t==="courses"){courses();eventsUI()}if(t==="progress")progressUI();if(t==="more")bstat();if(t==="study")$("qc").innerHTML=`<option value="Tümü">Tüm dersler</option><option value="__crit">⚡ Sadece kritik notlar (sınav sabahı)</option>`+S.courses.map(c=>`<option>${esc(c.name)}</option>`).join("");scrollTo(0,0);syncNativeBanner()}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
-function theme(t){document.documentElement.dataset.theme=t;$("tc").content=t==="dark"?"#171B2A":"#F5F7FC";try{localStorage.setItem("uninot_theme",t)}catch{}}
+function theme(t){document.documentElement.dataset.theme=t;$("tc").content=t==="dark"?"#17211E":"#EDEFE8";try{localStorage.setItem("uninot_theme",t)}catch{}}
 theme("light");
 $("theme").onclick=()=>theme(document.documentElement.dataset.theme==="dark"?"light":"dark");
 
@@ -647,20 +649,20 @@ function openEd(id){
   $("et").value=n?.title||"";let body=n?.content||"";const oldMedia=[];for(const mid of ed.imgs)if(!body.includes(`[[UNINOT_MEDIA_IMAGE:${mid}]]`))oldMedia.push(`[[UNINOT_MEDIA_IMAGE:${mid}]]`);if(ed.aud&&!body.includes(`[[UNINOT_MEDIA_AUDIO:${ed.aud}]]`))oldMedia.push(`[[UNINOT_MEDIA_AUDIO:${ed.aud}]]`);if(oldMedia.length)body=(body?body+"\n":"")+oldMedia.join("\n");$("eb2").value=body;$("ec").value=n?.course||(fc!=="Tümü"?fc:cs[0]);$("ew").value=n?.week||(fw!=="Tümü"?fw:"1. Hafta");
   snap=edState();
   try{const d=JSON.parse(localStorage.getItem(DK));if(d&&d.id===ed.id&&d.b!==$("eb2").value){$("et").value=d.t;$("eb2").value=d.b;toast("Kaydedilmemiş taslak geri yüklendi")}}catch{}
-  initEditorHistory();edUI();$("draftStatus").textContent="Otomatik kaydedilir";$("ed").classList.remove("hidden");history.pushState({o:1},"");
+  initEditorHistory();edUI();$("draftStatus").textContent="Otomatik kaydedilir";$("ed").classList.remove("hidden");syncNativeBanner();history.pushState({o:1},"");
 }
 function persistDraft(){try{localStorage.setItem(DK,JSON.stringify({id:ed.id,t:$("et").value,b:$("eb2").value}));const state=$("draftStatus");if(state)state.textContent="Taslak cihazda saklandı";return true}catch{const state=$("draftStatus");if(state)state.textContent="Taslak kaydedilemedi";return false}}
 function draft(){clearTimeout(draft.t);const state=$("draftStatus");if(state)state.textContent="Kaydediliyor…";draft.t=setTimeout(()=>{if(!persistDraft())toast("Taslak kaydedilemedi; yerel depolama alanını kontrol et")},350)}
 ["et","eb2"].forEach(i=>$(i).addEventListener("input",()=>{draft();edUI()}));
 $("fab").onclick=()=>openEd("");
 $("eb").onclick=()=>history.back();
-function openLb(u){if(!u)return;$("lbi").src=u;$("lb").classList.remove("hidden");history.pushState({o:1},"")}
+function openLb(u){if(!u)return;$("lbi").src=u;$("lb").classList.remove("hidden");syncNativeBanner();history.pushState({o:1},"")}
 $("lb").onclick=()=>history.back();
 addEventListener("popstate",()=>{
-  if(!$("lb").classList.contains("hidden")){$("lb").classList.add("hidden");return}
+  if(!$("lb").classList.contains("hidden")){$("lb").classList.add("hidden");syncNativeBanner();return}
   if(rec){try{rec.stop()}catch{}}
   if(!$("ed").classList.contains("hidden")){if(edState()===snap){clearTimeout(draft.t);localStorage.removeItem(DK)}else toast("Taslak saklandı");$("ed").classList.add("hidden")}
-  $("qz").classList.add("hidden");
+  $("qz").classList.add("hidden");syncNativeBanner();
 });
 const lstart=(t,p)=>p?t.value.lastIndexOf("\n",p-1)+1:0;
 function tgl(t,ls){const ch=t.value[ls];if(ch!=="☐"&&ch!=="☑")return false;const p=t.selectionStart,e=t.selectionEnd;t.setRangeText(ch==="☐"?"☑":"☐",ls,ls+1,"preserve");t.setSelectionRange(p,e);buzz();changed();return true}
@@ -770,7 +772,7 @@ let qq=[],qi=0,qbad={};
 function cards(n){const L=n.content.split("\n"),o=[];for(let i=0;i<L.length;i++)if(/^S: /.test(L[i])){let j=i+1,a=[];while(j<L.length&&!/^S: /.test(L[j]))a.push(L[j++].replace(/^C: /,""));o.push({n,q:L[i].slice(3),a:a.join("\n").trim()});i=j-1}return o.length?o:[{n}]}
 function reviewKey(n,q){return n.id+"::"+q.trim()}
 function reviewDue(n,q){const r=(S.review||{})[reviewKey(n,q)];return !r||!r.due||r.due<=ymd(new Date())}
-function startQuiz(list){qq=(list||filtered()).flatMap(cards).filter(c=>("q"in c)?reviewDue(c.n,c.q):c.n.status!=="done");if(!qq.length)return toast("Bugün tekrar edilecek kart yok 🎉");qi=0;qbad={};$("qz").classList.remove("hidden");history.pushState({o:1},"");qshow()}
+function startQuiz(list){qq=(list||filtered()).flatMap(cards).filter(c=>("q"in c)?reviewDue(c.n,c.q):c.n.status!=="done");if(!qq.length)return toast("Bugün tekrar edilecek kart yok 🎉");qi=0;qbad={};$("qz").classList.remove("hidden");syncNativeBanner();history.pushState({o:1},"");qshow()}
 function qb(a,b,c){$("qn").classList.toggle("hidden",!a);$("qd").classList.toggle("hidden",!b);$("qs").classList.toggle("hidden",!c);$("gradeActions").classList.toggle("hidden",!a)}
 function qshow(){
   const it=qq[qi];$("qb").scrollTop=0;
@@ -790,7 +792,26 @@ function qnext(grade){
   if((!nx||nx.n!==it.n)&&!qbad[it.n.id]){it.n.status="done";logDay()}
   save();qi++;qshow();render();
 }
-$("qgo").onclick=()=>{const c=$("qc").value;startQuiz(S.notes.filter(n=>c==="__crit"?n.content.includes("⚡"):c==="Tümü"||n.course===c))};
+let pendingReviewStart=null;
+window.__uninotReviewAdDone=()=>{const run=pendingReviewStart;pendingReviewStart=null;if(run)run()};
+$("qgo").onclick=()=>{
+  const c=$("qc").value;
+  const notes=S.notes.filter(n=>c==="__crit"?n.content.includes("⚡"):c==="Tümü"||n.course===c);
+  const due=notes.flatMap(cards).filter(card=>("q" in card)?reviewDue(card.n,card.q):card.n.status!=="done");
+  const run=()=>startQuiz(notes);
+  if(!due.length){run();return}
+  if(window.UniNotAndroid&&typeof window.UniNotAndroid.requestReviewAd==="function"){
+    pendingReviewStart=run;
+    $("qgo").disabled=true;
+    window.__uninotReviewAdDone=()=>{const next=pendingReviewStart;pendingReviewStart=null;$("qgo").disabled=false;if(next)next()};
+    try{window.UniNotAndroid.requestReviewAd()}catch(e){window.__uninotReviewAdDone()}
+  }else run();
+};
+const adPrivacyOptions=$("adPrivacyOptions");
+if(adPrivacyOptions&&window.UniNotAndroid&&typeof window.UniNotAndroid.openPrivacyOptions==="function"){
+  adPrivacyOptions.classList.remove("hidden");
+  adPrivacyOptions.onclick=()=>window.UniNotAndroid.openPrivacyOptions();
+}
 $("qb").addEventListener("click",e=>{const t=e.target.closest(".cb");if(!t||!qq[qi])return;const n=qq[qi].n,l=n.content.split("\n"),i=+t.dataset.i;if(!/^[☐☑] /.test(l[i]||""))return;l[i]=(l[i][0]==="☐"?"☑":"☐")+l[i].slice(1);n.content=l.join("\n");buzz();save();const y=$("qb").scrollTop;qshow();$("qb").scrollTop=y;render()});
 $("qx").onclick=()=>history.back();$("qs").onclick=()=>{$("qa").classList.remove("hidden");$("qs").classList.add("hidden");$("qn").classList.add("hidden");$("qd").classList.add("hidden");$("gradeActions").classList.remove("hidden")};
 $("qn").onclick=()=>qnext("hard");$("qd").onclick=()=>{buzz();qnext("easy")};$("gradeHard").onclick=()=>qnext("hard");$("gradeMedium").onclick=()=>qnext("medium");$("gradeEasy").onclick=()=>{buzz();qnext("easy")};
@@ -853,19 +874,31 @@ function ptick(){pleft=(pend-Date.now())/1e3;if(pleft<=0){pstop();pleft=pMinutes
 $("ps").onclick=async()=>{if(pend){pleft=(pend-Date.now())/1e3;pstop()}else{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}pend=Date.now()+pleft*1e3;ptm=setInterval(ptick,500);try{wl=await navigator.wakeLock?.request("screen")}catch{}}pshow()};
 $("pr").onclick=()=>{pstop();pleft=pMinutes*60;pshow()};pshow();
 
+/* ---- Şifreli yedekleme: PBKDF2 + AES-GCM ---- */
+const b64enc=b=>{let x="";for(let i=0;i<b.length;i++)x+=String.fromCharCode(b[i]);return btoa(x)};
+const b64dec=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function backupKey(pass,salt,iterations=310000){const material=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations,hash:"SHA-256"},material,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function encryptBackup(plain,pass){if(!crypto?.subtle)throw Error("WebCrypto unavailable");const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),iterations=310000,key=await backupKey(pass,salt,iterations),cipher=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(plain)));return{app:"uninot",format:"uninot-encrypted-backup",version:1,kdf:"PBKDF2-SHA-256",iterations,salt:b64enc(salt),iv:b64enc(iv),ciphertext:b64enc(cipher)}}
+async function decryptBackup(payload,pass){if(payload?.format!=="uninot-encrypted-backup"||payload.version!==1||payload.kdf!=="PBKDF2-SHA-256"||!Number.isInteger(payload.iterations)||payload.iterations<100000||payload.iterations>1000000)throw Error("Invalid encrypted backup");const key=await backupKey(pass,b64dec(payload.salt),payload.iterations),plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64dec(payload.iv)},key,b64dec(payload.ciphertext));return JSON.parse(new TextDecoder().decode(plain))}
 /* ---- Yedek ---- */
 async function bstat(){const d=S.lastBackup?Math.floor((Date.now()-S.lastBackup)/864e5):null;const base=`${S.notes.length} not • ${S.courses.length} ders • `+(d===null?"Henüz yedek alınmadı ⚠️":d>14?`Son yedek ${d} gün önce ⚠️`:`Son yedek ${d?d+" gün önce":"bugün"}`);$("bs").textContent=base;try{const e=await navigator.storage?.estimate?.();if(e&&e.usage!=null)$("bs").textContent=base+" • "+(e.usage/1048576).toFixed(1)+" MB kullanılıyor"}catch{}}
 $("exp").onclick=async()=>{
   toast("Yedek hazırlanıyor…");
   let miss=0;const out={v:7,app:"uninot",exportedAt:new Date().toISOString(),days:S.days||[],courses:S.courses,events:S.events||[],studyLog:S.studyLog||[],goal:S.goal||60,review:S.review||{},notes:[]};
   for(const n of S.notes)out.notes.push({...n,imgs:undefined,aud:undefined,imgsRef:[...(n.imgs||[])],audRef:n.aud||"",imgsData:await Promise.all((n.imgs||[]).map(async i=>{const b=await mGet(i);return b?b2d(b):(miss++,"")})),audData:n.aud?await mGet(n.aud).then(b=>b?b2d(b):(miss++,"")):""});
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:"application/json"}));a.download="uninot-yedek-"+ymd(new Date())+"_"+new Date().toTimeString().slice(0,5).replace(":","")+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
-  S.lastBackup=Date.now();save();bstat();toast(miss?"Yedek indirildi ("+miss+" medya dosyası bulunamadı)":"Yedek indirildi")
+  S.lastBackup=Date.now();out.lastBackup=S.lastBackup;save();
+  const pass=prompt("Yedeği şifrelemek için bir parola belirle (en az 8 karakter). Bu parolayı unutursan yedeği açamazsın:");if(pass===null)return;if(pass.length<8)return toast("Yedek parolası en az 8 karakter olmalı.");
+  try{const payload=await encryptBackup(JSON.stringify(out),pass);const blob=new Blob([JSON.stringify(payload)],{type:"application/json"});const filename="uninot-sifreli-yedek-"+ymd(new Date())+"_"+new Date().toTimeString().slice(0,5).replace(":","")+".json";
+    if(window.UniNotAndroid&&typeof window.UniNotAndroid.saveBackup==="function"){
+      const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)});
+      window.UniNotAndroid.saveBackup(filename,String(dataUrl));
+    }else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+    bstat();toast(miss?"Şifreli yedek hazırlandı ("+miss+" medya dosyası bulunamadı)":"Şifreli yedek hazırlandı")}catch{toast("Şifreli yedek oluşturulamadı. Güvenli bağlantı ve tarayıcı desteğini kontrol et.")}
 };
 let impRaw=null;
 $("imp").onchange=async e=>{
   const f=e.target.files[0];e.target.value="";if(!f)return;
-  try{const txt=await f.text();if(txt.length>3e8)throw 0;const raw=JSON.parse(txt);
+  try{const txt=await f.text();if(txt.length>3e8)throw 0;let raw=JSON.parse(txt);if(raw?.format==="uninot-encrypted-backup"){const pass=prompt("Bu yedek şifreli. Açmak için yedek parolasını gir:");if(pass===null)return;raw=await decryptBackup(raw,pass)}
     if(!raw||typeof raw!=="object"||!Array.isArray(raw.notes)||raw.notes.length>5e3||raw.notes.some(n=>!n||typeof n!=="object")||(raw.courses!==undefined&&!Array.isArray(raw.courses)))throw 0;
     impRaw=raw;const dt=raw.exportedAt?new Date(raw.exportedAt):null,when=dt&&!isNaN(dt)?dt.toLocaleString("tr-TR"):"bilinmiyor";
     const t=$("dlgt");t.style.whiteSpace="pre-line";
@@ -879,21 +912,22 @@ async function doImp(merge){
   const undoMedia=async()=>{try{for(const k of await mKeys())if(!before.has(k))await mDel(k)}catch{}};
   try{prev=JSON.stringify(S);
     const a=await adopt(raw);
-    try{localStorage.setItem("uninot_pre_import",JSON.stringify({ts:Date.now(),data:prev}))}catch{}
+    await metaPut("preImportSnapshot",{ts:Date.now(),data:prev});
     if(merge){a.courses.forEach(c=>addCourse(c.name));const ids=new Set(S.notes.map(n=>n.id));S.notes.push(...a.notes.filter(n=>!ids.has(n.id)));S.notes.forEach(n=>addCourse(n.course));if(a.days.length)S.days=[...new Set([...(S.days||[]),...a.days])].sort().slice(-400);S.events=[...(S.events||[]),...a.events.filter(e=>!(S.events||[]).some(x=>x.id===e.id))];S.studyLog=[...(S.studyLog||[]),...a.studyLog].slice(-500);S.review={...(S.review||{}),...a.review};S.goal=a.goal||S.goal}
     else{S.courses=a.courses;S.notes=a.notes;S.notes.forEach(n=>addCourse(n.course));if(a.days.length)S.days=a.days.slice(-400);S.events=a.events;S.studyLog=a.studyLog;S.review=a.review;S.goal=a.goal}
     if(!save()){S=JSON.parse(prev);await undoMedia();return toast("Depolama dolu, mevcut verilerin korundu")}
     render();bstat();rbUI();toast(merge?"Yedek birleştirildi":"Yedek yüklendi",()=>{S=JSON.parse(prev);save();render();bstat()})
   }catch{if(prev)S=JSON.parse(prev);await undoMedia();try{render()}catch{}toast("Yedek yüklenemedi, mevcut verilerin korundu")}
 }
-function rbUI(){$("rb").classList.toggle("hidden",!localStorage.getItem("uninot_pre_import"))}
+async function rbUI(){let ok=false;try{ok=!!(await metaGet("preImportSnapshot"))||!!localStorage.getItem("uninot_pre_import")}catch{}$("rb").classList.toggle("hidden",!ok)}
 $("safeRestore").onclick=async()=>{try{const a=await metaGet("safeSnapshots")||[];if(!a.length)return toast("Henüz güvenli kayıt bulunmuyor");const x=a[a.length-1],p=JSON.parse(x.data);if(!Array.isArray(p.notes))throw 0;if(!confirm(new Date(x.ts).toLocaleString("tr-TR")+" tarihli önceki güvenli kayıt yüklensin mi? Sonraki değişiklikler kaybolur."))return;const cur=JSON.stringify(S);await metaPut("restoreBefore",{ts:Date.now(),data:cur});S=p;if(!save()){S=JSON.parse(cur);return}render();bstat();toast("Önceki güvenli kayıt geri yüklendi")}catch{toast("Güvenli kayıt geri yüklenemedi")}};
-$("rb").onclick=()=>{try{const o=JSON.parse(localStorage.getItem("uninot_pre_import"));if(!o||!o.data)throw 0;if(!confirm(new Date(o.ts).toLocaleString("tr-TR")+" tarihindeki içe aktarmadan önceki hâle dönülsün mü? Sonradan yaptığın değişiklikler kaybolur."))return;const p=JSON.parse(o.data);if(!p||!Array.isArray(p.notes))throw 0;S=p;if(!save())return;localStorage.removeItem("uninot_pre_import");render();bstat();rbUI();toast("Eski verilere dönüldü")}catch{toast("Geri alınamadı")}};rbUI();
+$("rb").onclick=async()=>{try{let o=await metaGet("preImportSnapshot");if(!o?.data){const raw=localStorage.getItem("uninot_pre_import");o=raw?JSON.parse(raw):null}if(!o?.data)throw 0;if(!confirm(new Date(o.ts).toLocaleString("tr-TR")+" tarihindeki içe aktarmadan önceki hâle dönülsün mü? Sonradan yaptığın değişiklikler kaybolur."))return;const p=JSON.parse(o.data);if(!p||!Array.isArray(p.notes))throw 0;const cur=JSON.stringify(S);await metaPut("restoreBefore",{ts:Date.now(),data:cur});S=p;if(!save()){S=JSON.parse(cur);return}await metaPut("preImportSnapshot",null);localStorage.removeItem("uninot_pre_import");render();bstat();rbUI();toast("Eski verilere dönüldü")}catch{toast("Geri alınamadı")}};rbUI();
 $("dm").onclick=()=>doImp(true);$("dr").onclick=()=>doImp(false);
 $("rst").onclick=()=>{const prev=new Map(S.notes.map(n=>[n.id,n.status])),k=S.notes.filter(n=>n.status==="done").length;if(!k)return toast("Zaten hepsi Tekrar Gerekli");S.notes.forEach(n=>n.status="todo");save();render();toast(k+" not Tekrar Gerekli yapıldı",()=>{S.notes.forEach(n=>{if(prev.has(n.id))n.status=prev.get(n.id)});save();render()})};
 let ip=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ip=e;$("inst").classList.remove("hidden")});
 $("inst").onclick=async()=>{if(!ip)return;ip.prompt();await ip.userChoice;ip=null;$("inst").classList.add("hidden")};
 addEventListener("appinstalled",()=>$("inst").classList.add("hidden"));
+const deleteAll=$("deleteAllData");if(deleteAll)deleteAll.onclick=async()=>{const word=prompt("Bu cihazdaki tüm ÜniNot verileri kalıcı olarak silinecek. Onaylamak için SİL yaz:");if(word!=="SİL")return;try{for(const k of await mKeys())await mDel(k);for(const k of [K,DK,OLD,"uninot_theme","uninot_symbols_recent","uninot_pre_import"])localStorage.removeItem(k);await metaPut("safeSnapshots",[]);await metaPut("preImportSnapshot",null);await metaPut("restoreBefore",null);S={v:7,courses:[],notes:[],days:[],events:[],studyLog:[],goal:60,review:{}};lastSavedJSON="";save();render();bstat();toast("ÜniNot verileri bu cihazdan silindi") }catch{toast("Veriler tamamen silinemedi. Tarayıcı site verilerini de kontrol et.")}};
 if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 $("dt").textContent=new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"});
 init().then(()=>{if(new URLSearchParams(location.search).get("new")==="1")openEd("");eventsUI()});
@@ -909,7 +943,7 @@ init().then(()=>{if(new URLSearchParams(location.search).get("new")==="1")openEd
  const escText=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
  function safeLink(href){try{const u=new URL(href,location.href);return ['http:','https:','mailto:'].includes(u.protocol)?u.href:'#'}catch{return '#'}}
  function inlineHTML(text){let x=escText(text);x=x.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,(_,a,b)=>`<a href="${safeLink(b)}" target="_blank" rel="noopener noreferrer">${a}</a>`);x=x.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/__(.+?)__/g,'<u>$1</u>').replace(/~~(.+?)~~/g,'<s>$1</s>').replace(/==(.+?)==/g,'<mark>$1</mark>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/`(.+?)`/g,'<code>$1</code>');return x}
- function markdownToHTML(src){const lines=String(src||'').replace(/\r/g,'').split('\n'),out=[];let i=0;while(i<lines.length){let l=lines[i];const media=l.match(/^\[\[UNINOT_MEDIA_(IMAGE|AUDIO):([\w-]+)\]\]$/);if(media){const typ=media[1].toLowerCase(),id=escText(media[2]);out.push(typ==='image'?`<div class="rt-media" contenteditable="false" data-media-id="${id}" data-media-type="image"><img data-m="${id}" alt="Not görseli"></div>`:`<div class="rt-media" contenteditable="false" data-media-id="${id}" data-media-type="audio"><audio controls preload="none" data-m="${id}"></audio><div class="media-caption">Ses kaydı</div></div>`);i++;continue}if(/^\s*\|.*\|\s*$/.test(l)&&i+1<lines.length&&/^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(lines[i+1])){const cells=r=>r.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(v=>v.trim());const h=cells(l);i+=2;let rows=[];while(i<lines.length&&/^\s*\|.*\|\s*$/.test(lines[i]))rows.push(cells(lines[i++]));out.push(`<table><thead><tr>${h.map(v=>`<th>${inlineHTML(v)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${h.map((_,j)=>`<td>${inlineHTML(r[j]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table>`);continue}
+ function markdownToHTML(src){const lines=String(src||'').replace(/\r/g,'').split('\n'),out=[];let i=0;while(i<lines.length){let l=lines[i];const media=l.match(/^\[\[UNINOT_MEDIA_(IMAGE|AUDIO):([\w-]+)\]\]$/);if(media){const typ=media[1].toLowerCase(),id=escText(media[2]);out.push(typ==='image'?`<div class="rt-media" contenteditable="false" data-media-id="${id}" data-media-type="image"><img data-m="${id}" alt="Not görseli"><button type="button" class="rt-media-remove" aria-label="Görseli nottan kaldır">Görseli kaldır</button></div>`:`<div class="rt-media" contenteditable="false" data-media-id="${id}" data-media-type="audio"><audio controls preload="none" data-m="${id}"></audio><div class="media-caption">Ses kaydı</div><button type="button" class="rt-media-remove" aria-label="Ses kaydını nottan kaldır">Ses kaydını kaldır</button></div>`);i++;continue}if(/^\s*\|.*\|\s*$/.test(l)&&i+1<lines.length&&/^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(lines[i+1])){const cells=r=>r.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(v=>v.trim());const h=cells(l);i+=2;let rows=[];while(i<lines.length&&/^\s*\|.*\|\s*$/.test(lines[i]))rows.push(cells(lines[i++]));out.push(`<table><thead><tr>${h.map(v=>`<th>${inlineHTML(v)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${h.map((_,j)=>`<td>${inlineHTML(r[j]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table>`);continue}
  if(/^• |^- /.test(l)){let a=[];while(i<lines.length&&(/^(• | -)/.test(lines[i])||/^- /.test(lines[i]))){a.push(`<li>${inlineHTML(lines[i++].slice(2))}</li>`)}out.push(`<ul>${a.join('')}</ul>`);continue}
  if(/^\d+\. /.test(l)){let a=[];while(i<lines.length&&/^\d+\. /.test(lines[i]))a.push(`<li>${inlineHTML(lines[i++].replace(/^\d+\. /,''))}</li>`);out.push(`<ol>${a.join('')}</ol>`);continue}
  if(/^[☐☑] /.test(l)){const done=l[0]==='☑';out.push(`<div class="rt-task"><input type="checkbox" ${done?'checked':''}><span>${inlineHTML(l.slice(2))||'<br>'}</span></div>`);i++;continue}
@@ -926,7 +960,7 @@ init().then(()=>{if(new URLSearchParams(location.search).get("new")==="1")openEd
  function selectionSave(){const s=getSelection();if(s&&s.rangeCount&&editor.contains(s.anchorNode))savedRange=s.getRangeAt(0).cloneRange()}
  function selectionRestore(){editor.focus();const s=getSelection();if(savedRange){s.removeAllRanges();s.addRange(savedRange)}}
  function insertHTML(html){selectionRestore();document.execCommand('insertHTML',false,html);selectionSave();syncToLegacy()}
- window.insertRichMediaBlock=async(type,id)=>{if(type==="audio")editor.querySelectorAll('.rt-media[data-media-type="audio"]').forEach(node=>node.remove());const html=type==="image"?`<div class="rt-media" contenteditable="false" data-media-id="${id}" data-media-type="image"><img data-m="${id}" alt="Not görseli"></div><p><br></p>`:`<div class="rt-media" contenteditable="false" data-media-id="${id}" data-media-type="audio"><audio controls preload="none" data-m="${id}"></audio><div class="media-caption">Ses kaydı</div></div><p><br></p>`;insertHTML(html);hydrate();};
+ window.insertRichMediaBlock=async(type,id)=>{if(type==="audio"){for(const node of [...editor.querySelectorAll('.rt-media[data-media-type="audio"]')]){const oldId=node.dataset.mediaId;if(oldId&&oldId!==id){if(urls[oldId]){URL.revokeObjectURL(urls[oldId]);delete urls[oldId]}try{await mDel(oldId)}catch{}}node.remove()}}const html=type==="image"?`<div class="rt-media" contenteditable="false" data-media-id="${id}" data-media-type="image"><img data-m="${id}" alt="Not görseli"><button type="button" class="rt-media-remove" aria-label="Görseli nottan kaldır">Görseli kaldır</button></div><p><br></p>`:`<div class="rt-media" contenteditable="false" data-media-id="${id}" data-media-type="audio"><audio controls preload="none" data-m="${id}"></audio><div class="media-caption">Ses kaydı</div><button type="button" class="rt-media-remove" aria-label="Ses kaydını nottan kaldır">Ses kaydını kaldır</button></div><p><br></p>`;insertHTML(html);hydrate();};
  function command(cmd,val=null){selectionRestore();document.execCommand(cmd,false,val);selectionSave();syncToLegacy()}
  // Toolbar listeners from the legacy textarea editor are detached; controls now act on the visible rich editor.
  const fresh=toolbar.cloneNode(true);toolbar.replaceWith(fresh);
@@ -941,6 +975,7 @@ init().then(()=>{if(new URLSearchParams(location.search).get("new")==="1")openEd
  });
  const style=fresh.querySelector('#textStyle');if(style)style.addEventListener('change',()=>{const v=style.value;selectionRestore();if(v==='p')command('formatBlock','p');else if(v==='h1')command('formatBlock','h2');else if(v==='h2')command('formatBlock','h3');else if(v==='h3')command('formatBlock','h4');else if(v==='quote')command('formatBlock','blockquote');style.value='p'});
  const link=fresh.querySelector('#insertLink');if(link)link.addEventListener('click',()=>{selectionRestore();const url=prompt('Bağlantı adresini gir (https://…)');if(!url)return;let href;try{href=new URL(url).href;if(!/^https?:/.test(new URL(href).protocol))throw 0}catch{return alert('Geçerli bir http veya https adresi gir.')}command('createLink',href)});
+ editor.addEventListener('click',async e=>{const b=e.target.closest('.rt-media-remove');if(!b)return;e.preventDefault();e.stopPropagation();const box=b.closest('.rt-media'),id=box?.dataset.mediaId,type=box?.dataset.mediaType;if(!box||!id)return;if(!confirm(type==='image'?'Bu görsel nottan ve cihaz depolamasından silinsin mi?':'Bu ses kaydı nottan ve cihaz depolamasından silinsin mi?'))return;box.remove();if(type==='image')ed.imgs=(ed.imgs||[]).filter(x=>x!==id);if(type==='audio'&&ed.aud===id)ed.aud='';if(urls[id]){URL.revokeObjectURL(urls[id]);delete urls[id]}try{await mDel(id)}catch{}syncToLegacy();scheduleNoteAutosave(true);toast('Medya nottan kaldırıldı')});
  editor.addEventListener('input',()=>{selectionSave();syncToLegacy();scheduleNoteAutosave()});editor.addEventListener('keyup',selectionSave);$('et').addEventListener('input',scheduleNoteAutosave);$('ec').addEventListener('change',scheduleNoteAutosave);$('ew').addEventListener('change',scheduleNoteAutosave);editor.addEventListener('mouseup',selectionSave);editor.addEventListener('touchend',selectionSave,{passive:true});
  editor.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey){const k=e.key.toLowerCase();if(k==='b'||k==='i'||k==='u'){e.preventDefault();command(({b:'bold',i:'italic',u:'underline'})[k])}else if(k==='z'){e.preventDefault();moveEditorHistory(e.shiftKey?1:-1);loadFromLegacy()}else if(k==='y'){e.preventDefault();moveEditorHistory(1);loadFromLegacy()}else if(k==='x'&&e.shiftKey){e.preventDefault();command('strikeThrough')}}if(e.key==='Enter'){const li=e.target.closest?.('li');if(li&&li.parentElement&&li.parentElement.children.length===1&&!li.textContent.trim()){e.preventDefault();command('insertUnorderedList')}}});
  editor.addEventListener('change',e=>{if(e.target.matches('input[type=checkbox]'))syncToLegacy()});
