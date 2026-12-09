@@ -1,5 +1,5 @@
 // ÜniNot service worker — sürümü her yayında artır (v2 -> v3 ...)
-const VERSION = "uninot-v6";
+const VERSION = "uninot-v16";
 const ASSETS = [
   "./",
   "index.html",
