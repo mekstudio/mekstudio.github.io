@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.mekstudios.uninot",
+      "sha256_cert_fingerprints": [
+        "BURAYA:SHA256:PLAY_APP_SIGNING_SERTIFIKA_PARMAK_IZI"
+      ]
+    }
+  }
+]
